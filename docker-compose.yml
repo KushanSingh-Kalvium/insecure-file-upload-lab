@@ -1,0 +1,30 @@
+services:
+  vulnerable-app:
+    build: ./vulnerable-app
+    container_name: vuln-app
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./vulnerable-app/uploads:/app/uploads   # <-- ADD THIS
+    networks:
+      - labnet
+
+  safe-server:
+    build: ./safe-server
+    container_name: safe-server
+    ports:
+      - "9000:9000"
+    networks:
+      - labnet
+
+  attacker-box:
+    build: ./attacker
+    container_name: attacker-box
+    stdin_open: true
+    tty: true
+    networks:
+      - labnet
+
+networks:
+  labnet:
+    driver: bridge
